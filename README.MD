@@ -2,6 +2,10 @@
 
 # ESC Telemetry Studio
 
+<p>
+  <img src="./assets/logo.png" alt="Ground Control Station Logo" width="140">
+</p>
+
 **Standalone real-time dual-ESC telemetry monitor, crash-safe flight recorder, and MATLAB-grade propulsion data analyzer.**
 
 *Engineered by Murodov Narimonjon Muxtorovich*
