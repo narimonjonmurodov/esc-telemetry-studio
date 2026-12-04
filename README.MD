@@ -70,7 +70,7 @@ Standard UAV Ground Control Stations (GCS) either hide granular ESC propulsion m
 
 1. **Airside Ingestion & Forwarding:** The onboard forwarder (`uav-dual-esc-realtime-telemetry`) reads each Hobbywing Platinum HV 260A SBEC frame over UART/MAVLink `TUNNEL`, attaches a monotonic `seq` ID, `Forwarder_Timestamp`, and `trigger_esc` (`1` = Port ESC, `2` = Starboard ESC, `0` = 1 Hz link keepalive), and transmits immediately over UDP `5056`.
 2. **Zero-Delay Ground Reception:** `ESC Telemetry Studio` drains all queued UDP datagrams in a non-blocking loop, validates JSON integrity, and pushes every valid packet into an unbounded recording queue before UI rendering.
-3. **Crash-Safe CSV Recording:** When **START RECORDING** is active (enabled automatically once the UDP datalink comes online), all 36 telemetry columns are saved in full unrounded precision to `~/Documents/ESC_MNM_Logs/FlightData_ESC_YYYY-MM-DD_HH-MM-SS.csv` with periodic `os.fsync()` disk flushes.
+3. **Crash-Safe CSV Recording:** When **START RECORDING** is active (enabled automatically once the UDP datalink comes online), all 36 telemetry columns are saved in full unrounded precision to `~/Documents/ESC_FlightData_Logs/YYYY-MM-DD_HH-MM-SS.csv` with periodic `os.fsync()` disk flushes.
 4. **Live & Post-Flight Analysis:** Engineers monitor live RPM, phase current, temperature, voltage, power, consumed mAh, throttle in/out, status flags, and CRC16 in real time, then load any recorded CSV in the **Historical Data Science** tab to inspect exact timestamps, dropout intervals, and independent Min/Max/Average tables.
 
 ---
